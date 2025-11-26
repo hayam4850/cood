@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap"); /* استيراد خط Poppins من جوجل */
+
+/* تهيئة جميع العناصر */
+* {
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    padding: 0; /* إزالة الحشو الافتراضي */
+    box-sizing: border-box; /* تضمين الحشو والحدود في أبعاد العنصر */
+}
+
+/* جسم الصفحة */
+body {
+    background: #1a1e1a; /* لون خلفية داكن */
+    color: #e0e0e0; /* لون النص الافتراضي */
+    min-height: 100vh; /* الحد الأدنى لارتفاع الصفحة يساوي ارتفاع الشاشة */
+    padding: 20px; /* مسافة داخلية حول المحتوى */
+    display: flex; /* استخدام flexbox لترتيب المحتوى */
+    flex-direction: column; /* ترتيب المحتوى عمودي */
+    align-items: center; /* محاذاة المحتوى أفقيًا للوسط */
+}
+
+/* الهيدر */
+header {
+    width: 100%; /* عرض كامل الصفحة */
+    display: flex; /* ترتيب العناصر أفقيًا */
+    justify-content: space-between; /* تباعد متساوي بين العناصر */
+    margin-bottom: 20px; /* مسافة أسفل الهيدر */
+}
+
+header h2 {
+    font-size: 26px; /* حجم الخط */
+    color: #f0f0f0; /* لون العنوان */
+}
+
+header button {
+    padding: 10px 15px; /* مساحة داخلية للزر */
+    background: #7c3aed; /* لون الخلفية */
+    color: white; /* لون النص */
+}
+
+/* أزرار التنقل الدائرية */
+#navButtons {
+    display: flex; /* ترتيب الأزرار أفقي */
+    gap: 25px; /* مسافة بين الأزرار */
+    margin-bottom: 30px; /* مسافة أسفل الأزرار */
+    flex-wrap: wrap; /* السماح بالانتقال لسطر جديد إذا زاد العدد */
+}
+
+.circleBtn {
+    width: 100px; /* عرض الدائرة */
+    height: 100px; /* ارتفاع الدائرة */
+    border-radius: 50%; /* جعل العنصر دائرة */
+    color: white; /* لون النص */
+    font-weight: bold; /* نص غامق */
+    text-align: center; /* محاذاة النص للوسط */
+    cursor: pointer; /* شكل اليد عند المرور */
+    display: flex; /* استخدام flex لوضع النص في المركز */
+    justify-content: center; /* محاذاة أفقية للنص */
+    align-items: center; /* محاذاة رأسية للنص */
+    background: linear-gradient(45deg, #3b82f6, #9333ea, #ec4899, #f43f5e); /* تدرج لوني */
+    background-size: 400% 400%; /* تكبير التدرج لتأثير الحركة */
+    animation: gradientShift 6s linear infinite; /* تحريك التدرج */
+}
+
+.circleBtn.active {
+    transform: scale(1.2); /* تكبير الدائرة عند التفعيل */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); /* إضافة ظل */
+}
+
+/* محتوى الصفحات */
+.pageContent {
+    display: none; /* مخفي افتراضيًا */
+    width: 90%; /* عرض الصفحة */
+    max-width: 900px; /* الحد الأقصى للعرض */
+    background: #1f2937; /* خلفية المحتوى */
+    border-radius: 15px; /* حواف دائرية */
+    padding: 20px; /* مسافة داخلية */
+}
+
+/* عناصر الملخص */
+.summaryItem {
+    display: flex; /* ترتيب النصوص أفقياً */
+    justify-content: space-between; /* تباعد بين العناصر */
+    padding: 10px 15px; /* مسافة داخلية */
+    margin-bottom: 8px; /* مسافة أسفل كل عنصر */
+    background: #374151; /* لون الخلفية */
+}
+
+/* الجداول */
+table {
+    width: 100%; /* عرض كامل الجدول */
+    border-collapse: collapse; /* إزالة المسافات بين الخلايا */
+    margin-top: 10px; /* مسافة أعلى الجدول */
+    background: #1e293b; /* خلفية الجدول */
+    border-radius: 10px; /* حواف دائرية للجدول */
+}
+
+th, td {
+    padding: 10px; /* مسافة داخلية لكل خلية */
+}
+
+th {
+    background: #6366f1; /* خلفية رؤوس الجدول */
+    color: white; /* لون النص */
+}
+
+tr:nth-child(even) {
+    background: #2c3e50; /* تلوين الصفوف الزوجية */
+}
+
+tr:nth-child(odd) {
+    background: #1e293b; /* تلوين الصفوف الفردية */
+}
+
+/* زر الإضافة */
+.addButton {
+    margin-top: 15px; /* مسافة أعلى الزر */
+    padding: 8px 15px; /* مساحة داخلية */
+    border: none; /* إزالة الحدود */
+    border-radius: 10px; /* حواف دائرية */
+    background: #9333ea; /* خلفية الزر */
+    color: white; /* لون النص */
+}
+
+.addButton:hover {
+    background: #7c3aed; /* تغيير لون الزر عند المرور */
+}
+
+/* حاوية بطاقة الائتمان */
+.card-container {
+    display: flex; /* استخدام flex لوضع البطاقة في الوسط */
+    justify-content: center; /* محاذاة البطاقة أفقياً للوسط */
+}
+
+/* البطاقة */
+.card {
+    width: 400px; /* عرض البطاقة */
+    height: 250px; /* ارتفاع البطاقة */
+    border-radius: 20px; /* حواف دائرية */
+    transform-style: preserve-3d; /* دعم ثلاثي الأبعاد */
+    transition: transform 0.6s ease; /* حركة سلسة عند الدوران */
+    position: relative; /* لتحديد موقع الوجهين */
+}
+
+/* واجهة البطاقة الأمامية والخلفية */
+.card__front,
+.card__back {
+    position: absolute; /* فوق بعضهما */
+    width: 100%; /* عرض كامل البطاقة */
+    height: 100%; /* ارتفاع كامل البطاقة */
+    color: white; /* لون النص */
+    padding: 24px; /* مساحة داخلية */
+    background: linear-gradient(to right bottom, #323941, #061018); /* خلفية تدرج لوني */
+    display: flex; /* flex لترتيب محتوى البطاقة */
+    flex-direction: column; /* ترتيب محتوى البطاقة عمودياً */
+    justify-content: space-between; /* توزيع المسافة بين العناصر */
+    backface-visibility: hidden; /* إخفاء الوجه الخلفي عند الدوران */
+}
+
+.card__back {
+    transform: rotateY(180deg); /* قلب الوجه الخلفي */
+}
+
+.card:hover {
+    transform: rotateY(180deg); /* دوران البطاقة عند المرور */
+}
+
+/* تفاصيل البطاقة */
+.card__number { font-size: 22px; display: flex; } /* أرقام البطاقة */
+.card__number span { flex: 1; text-align: center; } /* توزيع الأرقام بالتساوي */
+.card__holder, .card__expires { display: flex; flex-direction: column; font-size: 14px; } /* صاحب البطاقة وتاريخ الانتهاء */
+.card_cvv { display: flex; flex-direction: column; align-items: flex-end; } /* صندوق CVV */
+.card_cvv_field { background-color: #fff; height: 44px; width: 100%; color: #000; display: flex; align-items: center; justify-content: end; } /* تفاصيل CVV */
+
+/* نموذج الإدخال */
+.form { background: #fff; margin: 20px auto; padding: 24px; } /* نموذج البطاقة */
+label { display: block; margin: 14px 0 4px; color: #0d0c22; font-weight: 500; } /* التسميات */
+input, select { height: 52px; width: 100%; border: 1px solid #6b7280; padding: 0 20px; outline: none; } /* حقول الإدخال */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

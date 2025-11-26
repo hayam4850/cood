@@ -1,0 +1,102 @@
+*{box-sizing:border-box; font-family:'Poppins',sans-serif; margin:0; padding:0;}
+
+body{
+    display:flex; /*ترتيب المحتوى*/
+    justify-content:center;/* محاذه*/
+     align-items:center;
+    min-height:100vh;
+     background:#252432;
+      direction: rtl;
+}
+
+@property --a{inherits:false; syntax:'<angle>'; initial-value:0deg;}
+
+.box{
+    width:400px; 
+    height:200px;
+    background: repeating-conic-gradient(from var(--a), #ff2778 0%, #c0517a 5%, transparent 5%, transparent 40%, #ff2778 50%);
+    position:relative; /*تحديد العناصر الداخلي*/
+    transition:0.5s;
+    animation: rotating 4s linear infinite;
+}
+
+.box.active{
+    height:500px;
+}
+/*حركه تدرج*/
+@keyframes rotating {0%{--a:0deg;} 100%{--a:360deg;}}
+/*عناصر وهميه*/
+.box::before{
+    content:'';
+    position:absolute;
+    inset:5px;
+    background:#1d1b26;
+}
+
+.login{
+    position:absolute;
+    inset:20px;
+    display:flex; 
+    justify-content:center; 
+    align-items:center;
+    z-index:10;
+     flex-direction:column;/*ترتيب عمودي*/
+}
+
+.login h2{
+    color:#ff0000;
+    cursor:pointer;
+}
+
+.login h2.top{
+    transform: translateY(-120px);
+}
+
+.loginbx{
+    width:100%; 
+    text-align:center;
+    display:none;/*مخفي افتراضي*/
+     flex-direction:column;
+}
+
+.loginbx.active{display:flex;}
+
+.loginbx input{
+    width:100%; 
+    padding:10px 20px;
+    border-radius:30px;
+     border:none; 
+     outline:none;
+    background:rgba(17, 164, 103, 0.1);
+    margin:10px 0;
+     transition:0.3s;
+    color: #fff;
+    cursor: pointer;
+}
+
+.loginbx input:focus{
+    box-shadow:0 0 8px #ca0e43;
+    border:1px solid #cf216f;
+}
+
+.loginbx button{
+    width:100%; 
+    padding:10px;
+    border-radius:30px;
+    background:#10aba8;
+    cursor: pointer;
+}
+
+.loginbx button:hover{
+    box-shadow:0 0 10px #0c698b,0 0 60px #0d9c84;
+    
+}
+
+.box:hover{
+    transform: scale(1.1);
+}
+
+.error{
+    border: 2px solid #ff2778;
+    box-shadow: 0 0 10px #ff2778;
+}

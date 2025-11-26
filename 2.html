@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المالية</title>
+<link rel="stylesheet" href="2.css">
+</head>
+<body>
+  
+<header>
+    <h2>لوحة المالية</h2>
+    <button onclick="logoutUser()">تسجيل الخروج</button>
+</header>
+<!--ازرار التنقل-->
+<div id="navButtons">
+    <div class="circleBtn active" onclick="toggleSection('summary',this)">الملخص</div>
+    <div class="circleBtn" onclick="toggleSection('transactions',this)">المعاملات</div>
+    <div class="circleBtn" onclick="toggleSection('investments',this)">الاستثمارات</div>
+    <div class="circleBtn" onclick="toggleSection('goals',this)">الأهداف</div>
+    <div class="circleBtn" onclick="toggleSection('creditcard',this)">بطاقة الائتمان</div>
+</div>
+
+<!-- الملخص -->
+<div id="summary" class="pageContent" style="display:block;">
+    <h3>الملخص</h3>
+    <div class="summaryItem">الرصيد الإجمالي: <span id="balance">0</span></div>
+    <div class="summaryItem">إجمالي الدخل: <span id="totalIncome">0</span></div>
+    <div class="summaryItem">إجمالي المصروفات: <span id="totalExpense">0</span></div>
+</div>
+
+<!-- المعاملات -->
+<div id="transactions" class="pageContent">
+    <h3>المعاملات</h3>
+    <table id="transactionTable">
+        <tr><th>المبلغ</th><th>الفئة</th><th>التاريخ</th><th>ملاحظات</th></tr>
+    </table>
+    <button class="addButton" onclick="addTransaction()">إضافة معاملة</button>
+</div>
+
+<!-- الاستثمارات -->
+<div id="investments" class="pageContent">
+    <h3>الاستثمارات</h3>
+    <ul id="investmentList"></ul>
+    <button class="addButton" onclick="addInvestment()">إضافة استثمار</button>
+</div>
+
+<!-- الأهداف -->
+<div id="goals" class="pageContent">
+    <h3>الأهداف</h3>
+    <ul id="goalsList"></ul>
+    <button class="addButton" onclick="addGoal()">إضافة هدف</button>
+</div>
+
+<!-- بطاقة الائتمان -->
+<div id="creditcard" class="pageContent">
+    <div class="card-container">
+        <div id="card" class="card">
+            <div class="card__front">
+                <div class="card__number" id="card_number">
+                    <span>#</span><span>#</span><span>#</span><span>#</span>
+                    <span>#</span><span>#</span><span>#</span><span>#</span>
+                    <span>#</span><span>#</span><span>#</span><span>#</span>
+                    <span>#</span><span>#</span><span>#</span><span>#</span>
+                </div>
+                <div class="card__holder">اسم صاحب البطاقة: <span id="card_holder">الاسم على البطاقة</span></div>
+                <div class="card__expires">تاريخ الانتهاء: <span id="card_expires_month">شهر</span>/<span id="card_expires_year">سنة</span></div>
+            </div>
+            <div class="card__back">
+                <div class="card_cvv">رمز CVV: <div id="card_cvv_field" class="card_cvv_field"></div></div>
+            </div>
+        </div>
+    </div>
+    <form class="form">
+        <label for="number">رقم البطاقة</label>
+        <input id="number" type="text" maxlength="16">
+        <label for="holder">اسم صاحب البطاقة</label>
+        <input id="holder" type="text">
+        <div style="display:flex;gap:12px;">
+            <div>
+                <label>شهر الانتهاء</label>
+                <select id="expiration_month">
+                    <option selected disabled>شهر</option>
+                    <option>01</option><option>02</option><option>03</option><option>04</option>
+                    <option>05</option><option>06</option><option>07</option><option>08</option>
+                    <option>09</option><option>10</option><option>11</option><option>12</option>
+                </select>
+            </div>
+            <div>
+                <label>سنة الانتهاء</label>
+                <select id="expiration_year">
+                    <option selected disabled>سنة</option>
+                    <option>2023</option><option>2024</option><option>2025</option><option>2026</option>
+                </select>
+            </div>
+            <div>
+                <label>رمز CVV</label>
+                <input id="cvv" type="text" maxlength="4">
+            </div>
+        </div>
+    </form>
+</div>
+
+<script src="21.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
